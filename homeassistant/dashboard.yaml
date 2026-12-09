@@ -1,0 +1,587 @@
+# Dashboard "Walldisplay Actions" for the entities of dev-stats-collector (sensor.dev_stats_*).
+# Import: open a new dashboard → edit → ⋮ → Raw configuration editor → paste this file.
+# Needs the resource dev-stats-cards.js and the community cards button-card, apexcharts-card, layout-card and card-mod;
+# kiosk-mode and the theme "Frosted Glass Dark" are optional.
+# Documentation: https://www.marco-starker.de/en/projects/dev-stats-collector/docs/dashboard
+kiosk_mode:
+  hide_dialog_attributes: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_header_action_items: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_history: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_history_show_more: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_logbook: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_logbook_show_more: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_timer_actions: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_dialog_update_actions: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_header: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+  hide_sidebar: '[[[ user_name.toLowerCase().includes("walldisplay") && is_state("input_boolean.walldisplay_kiosk", "on") ]]]'
+button_card_templates:
+  d_chip:
+    card_mod:
+      style: |
+        ha-card::before { display: none !important; }
+    layout: icon_name
+    show_icon: true
+    show_label: false
+    show_name: true
+    show_state: false
+    hold_action:
+      action: none
+    double_tap_action:
+      action: none
+    variables:
+      active: false
+    styles:
+      card:
+      - height: 42px
+      - border-radius: 21px
+      - padding: 0 8px
+      - background: '[[[ return variables.active ? ''rgba(79,195,247,.24)'' : ''rgba(255,255,255,.07)'' ]]]'
+      - box-shadow: '[[[ return variables.active ? ''inset 0 0 0 1.5px var(--info-color, #4fc3f7)'' : ''inset 0 0 0 1px rgba(255,255,255,.08)'' ]]]'
+      - border: none
+      - backdrop-filter: none
+      - -webkit-backdrop-filter: none
+      grid:
+      - grid-template-columns: auto auto
+      - justify-content: center
+      - column-gap: 6px
+      icon:
+      - width: 18px
+      - color: '[[[ return variables.active ? ''var(--info-color, #4fc3f7)'' : ''var(--secondary-text-color)'' ]]]'
+      name:
+      - font-size: 14px
+      - white-space: nowrap
+      - font-weight: '[[[ return variables.active ? ''700'' : ''500'' ]]]'
+      - color: '[[[ return variables.active ? ''var(--primary-text-color)'' : ''var(--secondary-text-color)'' ]]]'
+views:
+- title: Übersicht
+  path: uebersicht
+  icon: mdi:view-dashboard-outline
+  type: custom:grid-layout
+  theme: Frosted Glass Dark
+  layout:
+    grid-gap: 8px
+    height: calc(100vh - var(--kiosk-header-height, var(--header-height, 56px)) - 16px)
+    grid-template-columns: 1fr 1fr 1.6fr
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) auto
+    grid-template-areas: '"nav nav nav" "status status runs" "k1 k2 runs" "k3 k4 runs" "chart chart runs"'
+    mediaquery:
+      '(orientation: portrait)':
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: auto auto auto minmax(0, 1fr) minmax(0, 1fr) auto
+        grid-template-areas: '"nav nav" "status status" "runs runs" "k1 k2" "k3 k4" "chart chart"'
+  cards:
+  - type: grid
+    columns: 4
+    square: false
+    view_layout:
+      grid-area: nav
+    cards:
+    - type: custom:button-card
+      template: d_chip
+      name: Übersicht
+      icon: mdi:view-dashboard-outline
+      variables:
+        active: true
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/uebersicht
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: npm
+      icon: mdi:npm
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/npm
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Websites
+      icon: mdi:web
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/websites
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Apps
+      icon: mdi:cellphone
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/apps
+        haptic: light
+  - type: custom:dev-stats-status-card
+    columns: 3
+    view_layout:
+      grid-area: status
+  - type: custom:dev-stats-runs-card
+    max: 5
+    view_layout:
+      grid-area: runs
+  - type: custom:dev-stats-kpi-card
+    kind: github
+    view_layout:
+      grid-area: k1
+  - type: custom:dev-stats-kpi-card
+    kind: npm
+    navigate: /walldisplay-actions/npm
+    view_layout:
+      grid-area: k2
+  - type: custom:dev-stats-kpi-card
+    kind: web
+    navigate: /walldisplay-actions/websites
+    view_layout:
+      grid-area: k3
+  - type: custom:dev-stats-kpi-card
+    kind: apps
+    navigate: /walldisplay-actions/apps
+    view_layout:
+      grid-area: k4
+  - type: custom:apexcharts-card
+    graph_span: 30d
+    span:
+      end: day
+    header:
+      show: true
+      title: Pipeline-Läufe pro Tag
+      show_states: false
+    apex_config:
+      chart:
+        height: 190
+        toolbar:
+          show: false
+      grid:
+        borderColor: rgba(255,255,255,.08)
+        strokeDashArray: 3
+      legend:
+        position: top
+        horizontalAlign: left
+        fontSize: 12px
+      xaxis:
+        labels:
+          datetimeFormatter:
+            day: dd.MM.
+      dataLabels:
+        enabled: false
+      plotOptions:
+        bar:
+          columnWidth: 70%
+          borderRadius: 2
+    series:
+    - entity: sensor.dev_stats_github_runs
+      name: Erfolgreich
+      type: column
+      color: '#4caf50'
+      data_generator: return (entity.attributes.series_success || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_github_runs
+      name: Fehlgeschlagen
+      type: column
+      color: '#f44336'
+      data_generator: return (entity.attributes.series_failure || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    stacked: true
+    card_mod:
+      style: |
+        ha-card { height: 100%; box-sizing: border-box; overflow: hidden; }
+    view_layout:
+      grid-area: chart
+- title: npm
+  path: npm
+  icon: mdi:npm
+  type: custom:grid-layout
+  theme: Frosted Glass Dark
+  layout:
+    grid-gap: 8px
+    height: calc(100vh - var(--kiosk-header-height, var(--header-height, 56px)) - 16px)
+    grid-template-columns: 1.1fr 1fr
+    grid-template-rows: auto minmax(0, 1fr)
+    grid-template-areas: '"nav nav" "list chart"'
+    mediaquery:
+      '(orientation: portrait)':
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: auto minmax(0, 1fr) auto
+        grid-template-areas: '"nav nav" "list list" "chart chart"'
+  cards:
+  - type: grid
+    columns: 4
+    square: false
+    view_layout:
+      grid-area: nav
+    cards:
+    - type: custom:button-card
+      template: d_chip
+      name: Übersicht
+      icon: mdi:view-dashboard-outline
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/uebersicht
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: npm
+      icon: mdi:npm
+      variables:
+        active: true
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/npm
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Websites
+      icon: mdi:web
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/websites
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Apps
+      icon: mdi:cellphone
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/apps
+        haptic: light
+  - type: custom:dev-stats-npm-card
+    view_layout:
+      grid-area: list
+  - type: custom:apexcharts-card
+    graph_span: 30d
+    span:
+      end: day
+    header:
+      show: true
+      title: npm-Downloads pro Tag
+      show_states: false
+    apex_config:
+      chart:
+        height: 260
+        toolbar:
+          show: false
+      grid:
+        borderColor: rgba(255,255,255,.08)
+        strokeDashArray: 3
+      legend:
+        position: top
+        horizontalAlign: left
+        fontSize: 12px
+      xaxis:
+        labels:
+          datetimeFormatter:
+            day: dd.MM.
+      dataLabels:
+        enabled: false
+      plotOptions:
+        bar:
+          columnWidth: 70%
+          borderRadius: 2
+    series:
+    - entity: sensor.dev_stats_npm_esbuild_copy_plugin_downloads
+      name: esbuild-copy-plugin
+      type: column
+      color: '#ef5350'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_npm_esbuild_plugin_time_downloads
+      name: esbuild-plugin-time
+      type: column
+      color: '#ffa726'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_npm_esbuild_plugin_clear_downloads
+      name: esbuild-plugin-clear
+      type: column
+      color: '#66bb6a'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_npm_js_bbcode_parser_downloads
+      name: js-bbcode-parser
+      type: column
+      color: '#42a5f5'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    stacked: true
+    card_mod:
+      style: |
+        ha-card { height: 100%; box-sizing: border-box; overflow: hidden; }
+    view_layout:
+      grid-area: chart
+- title: Websites
+  path: websites
+  icon: mdi:web
+  type: custom:grid-layout
+  theme: Frosted Glass Dark
+  layout:
+    grid-gap: 8px
+    height: calc(100vh - var(--kiosk-header-height, var(--header-height, 56px)) - 16px)
+    grid-template-columns: 1.1fr 1fr
+    grid-template-rows: auto minmax(0, 1fr)
+    grid-template-areas: '"nav nav" "list chart"'
+    mediaquery:
+      '(orientation: portrait)':
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: auto minmax(0, 1fr) auto
+        grid-template-areas: '"nav nav" "list list" "chart chart"'
+  cards:
+  - type: grid
+    columns: 4
+    square: false
+    view_layout:
+      grid-area: nav
+    cards:
+    - type: custom:button-card
+      template: d_chip
+      name: Übersicht
+      icon: mdi:view-dashboard-outline
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/uebersicht
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: npm
+      icon: mdi:npm
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/npm
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Websites
+      icon: mdi:web
+      variables:
+        active: true
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/websites
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Apps
+      icon: mdi:cellphone
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/apps
+        haptic: light
+  - type: custom:dev-stats-sites-card
+    view_layout:
+      grid-area: list
+  - type: custom:apexcharts-card
+    graph_span: 30d
+    span:
+      end: day
+    header:
+      show: true
+      title: Suche pro Tag (Google + Bing)
+      show_states: false
+    apex_config:
+      chart:
+        height: 260
+        toolbar:
+          show: false
+      grid:
+        borderColor: rgba(255,255,255,.08)
+        strokeDashArray: 3
+      legend:
+        position: top
+        horizontalAlign: left
+        fontSize: 12px
+      xaxis:
+        labels:
+          datetimeFormatter:
+            day: dd.MM.
+      dataLabels:
+        enabled: false
+      plotOptions:
+        bar:
+          columnWidth: 70%
+          borderRadius: 2
+    series:
+    - entity: sensor.dev_stats_total_website_impressions
+      name: Impressionen
+      type: area
+      color: '#42a5f5'
+      opacity: 0.25
+      stroke_width: 2
+      yaxis_id: impr
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_total_website_clicks
+      name: Klicks
+      type: column
+      color: '#ffca28'
+      yaxis_id: clicks
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    yaxis:
+    - id: impr
+      min: 0
+      decimals: 0
+      apex_config:
+        tickAmount: 4
+        labels:
+          formatter: EVAL:(v) => Math.round(v).toLocaleString('de-DE')
+    - id: clicks
+      opposite: true
+      min: 0
+      decimals: 0
+      apex_config:
+        tickAmount: 4
+        labels:
+          formatter: EVAL:(v) => Math.round(v).toLocaleString('de-DE')
+    card_mod:
+      style: |
+        ha-card { height: 100%; box-sizing: border-box; overflow: hidden; }
+    view_layout:
+      grid-area: chart
+- title: Apps
+  path: apps
+  icon: mdi:cellphone
+  type: custom:grid-layout
+  theme: Frosted Glass Dark
+  layout:
+    grid-gap: 8px
+    height: calc(100vh - var(--kiosk-header-height, var(--header-height, 56px)) - 16px)
+    grid-template-columns: 1.1fr 1fr
+    grid-template-rows: auto minmax(0, 1fr)
+    grid-template-areas: '"nav nav" "list chart"'
+    mediaquery:
+      '(orientation: portrait)':
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: auto minmax(0, 1fr) auto
+        grid-template-areas: '"nav nav" "list list" "chart chart"'
+  cards:
+  - type: grid
+    columns: 4
+    square: false
+    view_layout:
+      grid-area: nav
+    cards:
+    - type: custom:button-card
+      template: d_chip
+      name: Übersicht
+      icon: mdi:view-dashboard-outline
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/uebersicht
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: npm
+      icon: mdi:npm
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/npm
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Websites
+      icon: mdi:web
+      variables:
+        active: false
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/websites
+        haptic: light
+    - type: custom:button-card
+      template: d_chip
+      name: Apps
+      icon: mdi:cellphone
+      variables:
+        active: true
+      tap_action:
+        action: navigate
+        navigation_path: /walldisplay-actions/apps
+        haptic: light
+  - type: custom:dev-stats-apps-card
+    view_layout:
+      grid-area: list
+  - type: custom:apexcharts-card
+    graph_span: 30d
+    span:
+      end: day
+    header:
+      show: true
+      title: App-Downloads pro Tag
+      show_states: false
+    apex_config:
+      chart:
+        height: 260
+        toolbar:
+          show: false
+      grid:
+        borderColor: rgba(255,255,255,.08)
+        strokeDashArray: 3
+      legend:
+        position: top
+        horizontalAlign: left
+        fontSize: 12px
+      xaxis:
+        labels:
+          datetimeFormatter:
+            day: dd.MM.
+      dataLabels:
+        enabled: false
+      plotOptions:
+        bar:
+          columnWidth: 70%
+          borderRadius: 2
+    series:
+    - entity: sensor.dev_stats_app_store_1080981061_downloads
+      name: Coocader
+      type: column
+      color: '#ffb74d'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_app_store_1078164813_downloads
+      name: Color Pong
+      type: column
+      color: '#ba68c8'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    - entity: sensor.dev_stats_app_store_6840408156_downloads
+      name: AudioNudge
+      type: column
+      color: '#4dd0e1'
+      data_generator: return (entity.attributes.series || []).map((p) => [new Date(p.date + 'T12:00:00').getTime(), p.value]);
+      show:
+        legend_value: false
+    stacked: true
+    card_mod:
+      style: |
+        ha-card { height: 100%; box-sizing: border-box; overflow: hidden; }
+    view_layout:
+      grid-area: chart
