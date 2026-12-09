@@ -1,6 +1,6 @@
 ---
 title: Dashboard
-description: Ready-made Home Assistant dashboard for dev-stats-collector: add its own cards for pipelines, npm, websites and apps, import the YAML and adapt it.
+description: "Ready-made Home Assistant dashboard for dev-stats-collector: add its own cards for pipelines, npm, websites and apps, import the YAML and adapt it."
 order: 50
 slug: dashboard
 section: Home Assistant

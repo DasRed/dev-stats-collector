@@ -1,6 +1,6 @@
 ---
 title: Datenquellen
-description: Zugangsdaten für dev-stats-collector: GitHub-Token, npm-Pakete, Google-Dienstkonto für Search Console und Play, Bing-API-Schlüssel und App Store Connect.
+description: "Zugangsdaten für dev-stats-collector: GitHub-Token, npm-Pakete, Google-Dienstkonto für Search Console und Play, Bing-API-Schlüssel und App Store Connect."
 order: 30
 slug: datenquellen
 section: Einrichtung

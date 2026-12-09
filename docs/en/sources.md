@@ -1,6 +1,6 @@
 ---
 title: Data sources
-description: Get the credentials for dev-stats-collector: GitHub token, npm packages, Google service account for Search Console and Play, Bing API key and App Store Connect.
+description: "Get the credentials for dev-stats-collector: GitHub token, npm packages, Google service account for Search Console and Play, Bing API key and App Store Connect."
 order: 30
 slug: data-sources
 section: Setup

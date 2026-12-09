@@ -1,6 +1,6 @@
 ---
 title: Dashboard
-description: Fertiges Home-Assistant-Dashboard für dev-stats-collector: eigene Karten für Pipelines, npm, Websites und Apps einbinden, YAML importieren und anpassen.
+description: "Fertiges Home-Assistant-Dashboard für dev-stats-collector: eigene Karten für Pipelines, npm, Websites und Apps einbinden, YAML importieren und anpassen."
 order: 50
 slug: dashboard
 section: Home Assistant

@@ -1,6 +1,6 @@
 ---
 title: Entities
-description: All sensors dev-stats-collector creates in Home Assistant: devices, entity ids, attributes such as series and runs, plus totals and a status per data source.
+description: "All sensors dev-stats-collector creates in Home Assistant: devices, entity ids, attributes such as series and runs, plus totals and a status per data source."
 order: 40
 slug: entities
 section: Home Assistant

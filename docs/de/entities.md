@@ -1,6 +1,6 @@
 ---
 title: Entitäten
-description: Alle Sensoren, die dev-stats-collector in Home Assistant anlegt: Geräte, Entity-IDs, Attribute wie series und runs sowie Summen und Status je Datenquelle.
+description: "Alle Sensoren, die dev-stats-collector in Home Assistant anlegt: Geräte, Entity-IDs, Attribute wie series und runs sowie Summen und Status je Datenquelle."
 order: 40
 slug: entitaeten
 section: Home Assistant

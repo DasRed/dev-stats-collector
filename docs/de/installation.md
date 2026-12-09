@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: dev-stats-collector als Docker-Container starten: Compose-Beispiel, Volume für den Cache, Health-Check und was Home Assistant und der MQTT-Broker brauchen.
+description: "dev-stats-collector als Docker-Container starten: Compose-Beispiel, Volume für den Cache, Health-Check und was Home Assistant und der MQTT-Broker brauchen."
 order: 10
 slug: installation
 section: Einstieg

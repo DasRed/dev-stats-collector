@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: dev-stats-collector gathers npm downloads, GitHub Actions runs, Search Console, Bing and app store figures and reports them to Home Assistant via MQTT.
+description: "dev-stats-collector gathers npm downloads, GitHub Actions runs, Search Console, Bing and app store figures and reports them to Home Assistant via MQTT."
 order: 0
 section: Getting started
 ---

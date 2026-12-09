@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: All environment variables of dev-stats-collector with their defaults: MQTT, period, intervals and the credentials for GitHub, npm, Google, Bing and Apple.
+description: "All environment variables of dev-stats-collector with their defaults: MQTT, period, intervals and the credentials for GitHub, npm, Google, Bing and Apple."
 order: 20
 slug: configuration
 section: Setup

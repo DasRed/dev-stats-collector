@@ -1,6 +1,6 @@
 ---
 title: Konfiguration
-description: Alle Umgebungsvariablen von dev-stats-collector mit Standardwerten: MQTT, Zeitraum, Intervalle und die Zugangsdaten für GitHub, npm, Google, Bing und Apple.
+description: "Alle Umgebungsvariablen von dev-stats-collector mit Standardwerten: MQTT, Zeitraum, Intervalle und die Zugangsdaten für GitHub, npm, Google, Bing und Apple."
 order: 20
 slug: konfiguration
 section: Einrichtung
