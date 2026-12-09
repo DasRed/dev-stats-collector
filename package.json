@@ -1,6 +1,6 @@
 {
     "name": "@dasred/dev-stats-collector",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Collects npm, GitHub Actions, Search Console, Bing Webmaster and App Store/Google Play stats and publishes them to Home Assistant via MQTT discovery",
     "type": "module",
     "author": "Marco Starker",
