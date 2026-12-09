@@ -1,0 +1,51 @@
+{
+    "name": "@dasred/dev-stats-collector",
+    "version": "0.0.0",
+    "description": "Collects npm, GitHub Actions, Search Console, Bing Webmaster and App Store/Google Play stats and publishes them to Home Assistant via MQTT discovery",
+    "type": "module",
+    "author": "Marco Starker",
+    "license": "MIT",
+    "private": true,
+    "bugs": {
+        "url": "https://github.com/dasred/dev-stats-collector/issues"
+    },
+    "homepage": "https://github.com/dasred/dev-stats-collector",
+    "engines": {
+        "node": ">=26.12.1",
+        "npm": ">=11.20.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dasred/dev-stats-collector.git"
+    },
+    "keywords": [
+        "home-assistant",
+        "mqtt",
+        "npm",
+        "github-actions",
+        "search-console",
+        "bing-webmaster",
+        "app-store-connect",
+        "google-play"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit && tsdown",
+        "test": "vitest run",
+        "coverage": "vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=coverage/reports/unittest.xml",
+        "start": "node ./dist/index.js",
+        "dev": "tsx watch ./src/index.ts",
+        "preview": "node --watch-path=./dist ./dist/index.js"
+    },
+    "devDependencies": {
+        "@types/luxon": "^3.7.6",
+        "@types/node": "^26.6.11",
+        "@vitest/coverage-v8": "^5.1.2",
+        "dotenv": "^18.0.10",
+        "luxon": "^3.7.2",
+        "mqtt": "^5.17.0",
+        "tsdown": "^0.23.9",
+        "tsx": "^4.23.15",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
+}
